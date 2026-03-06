@@ -1,45 +1,46 @@
 const Product = require("../Product");
 
-// Create
-exports.createProduct = async (req, res, next) => {
-    try {
-        const product = await Product.create(req.body);
-        res.status(201).json(product);
-    } catch (error) {
-        next(error);
-    }
+
+exports.createProduct = async (req, res) => {
+  try {
+    const product = await Product.create(req.body);
+    res.status(201).json(product);
+  } catch (err) {
+    res.status(500).json(err.message);
+  }
 };
 
-// Get All
-exports.getProducts = async (req, res, next) => {
-    try {
-        const products = await Product.find();
-        res.json(products);
-    } catch (error) {
-        next(error);
-    }
+
+exports.getProducts = async (req, res) => {
+  try {
+    const products = await Product.find();
+    res.json(products);
+  } catch (err) {
+    res.status(500).json(err.message);
+  }
 };
 
-// Update
-exports.updateProduct = async (req, res, next) => {
-    try {
-        const product = await Product.findByIdAndUpdate(
-            req.params.id,
-            req.body,
-            { new: true }
-        );
-        res.json(product);
-    } catch (error) {
-        next(error);
-    }
+
+exports.updateProduct = async (req, res) => {
+  try {
+    const updated = await Product.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+    res.json(updated);
+  } catch (err) {
+    res.status(500).json(err.message);
+  }
 };
 
-// Delete
-exports.deleteProduct = async (req, res, next) => {
-    try {
-        await Product.findByIdAndDelete(req.params.id);
-        res.json({ message: "Product deleted" });
-    } catch (error) {
-        next(error);
-    }
+
+exports.deleteProduct = async (req, res) => {
+  try {
+    await Product.findByIdAndDelete(req.params.id);
+    res.json({ message: "Deleted successfully" });
+  } catch (err) {
+    res.status(500).json(err.message);
+  }
 };
+
